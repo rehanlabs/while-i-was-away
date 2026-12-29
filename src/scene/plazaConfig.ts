@@ -38,7 +38,7 @@ export const MOODS: Record<TimeMood, MoodSpec> = {
 
 export const CAM_VIEWS: Record<CameraPreset, { pos: THREE.Vector3; look: THREE.Vector3 }> = {
   orbit: { pos: new THREE.Vector3(6.8, 4.4, 8.6), look: new THREE.Vector3(0, 1.35, -1.2) },
-  stall: { pos: new THREE.Vector3(1.95, 2.65, 4.45), look: new THREE.Vector3(-0.1, 1.25, 0.25) },
+  stall: { pos: new THREE.Vector3(2.8, 3.65, 6.45), look: new THREE.Vector3(0, 1.3, -0.2) },
   gate: { pos: new THREE.Vector3(-2.6, 2.5, -0.35), look: new THREE.Vector3(0, 1.85, -5.0) },
 };
 

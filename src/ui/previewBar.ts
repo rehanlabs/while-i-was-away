@@ -4,6 +4,8 @@ export interface PreviewCallbacks {
   onMood: (mood: TimeMood) => void;
   onCamera: (preset: CameraPreset) => void;
   onWalkVisitor: () => void;
+  onTradeFx: () => void;
+  onToggleAudio: () => boolean;
   onToggleClean: () => void;
 }
 
@@ -13,8 +15,9 @@ export class PreviewBar {
   private readonly loaderText: HTMLParagraphElement;
   private readonly hudEl: HTMLDivElement;
   private readonly perfEl: HTMLSpanElement;
+  private readonly audioBtn: HTMLButtonElement;
   private mood: TimeMood = 'twilight';
-  private preset: CameraPreset = 'orbit';
+  private preset: CameraPreset = 'stall';
 
   constructor(root: HTMLElement, private readonly cb: PreviewCallbacks) {
     this.loaderEl = document.createElement('div');
@@ -36,10 +39,11 @@ export class PreviewBar {
         <div class="title-chip">
           <span class="dot"></span>
           <strong>Floor One</strong>
-          <span class="sub">Step 2 World Preview</span>
+          <span class="sub">Step 3 Audio &amp; Juice</span>
         </div>
         <div class="right-chips">
           <span class="stat-chip" id="perf-chip">-- FPS</span>
+          <button type="button" class="icon-btn" id="btn-audio" aria-label="Toggle Sound">Sound: ON</button>
           <button type="button" class="icon-btn" id="btn-clean" aria-label="Toggle Clean View">[H]</button>
         </div>
       </header>
@@ -50,21 +54,22 @@ export class PreviewBar {
           <button type="button" data-mood="dawn">Dawn</button>
         </div>
         <div class="group">
-          <button type="button" data-cam="orbit" class="active">Orbit</button>
-          <button type="button" data-cam="stall">Stall POV</button>
+          <button type="button" data-cam="orbit">Orbit</button>
+          <button type="button" data-cam="stall" class="active">Stall TPP</button>
           <button type="button" data-cam="gate">Gate</button>
         </div>
+        <button type="button" class="icon-btn" id="btn-fx">Trade FX</button>
         <button type="button" class="cta" id="btn-walk">Walk Visitor</button>
       </footer>`;
 
     this.perfEl = this.hudEl.querySelector('#perf-chip') as HTMLSpanElement;
+    this.audioBtn = this.hudEl.querySelector('#btn-audio') as HTMLButtonElement;
     root.append(this.hudEl, this.loaderEl);
     this.bindEvents();
   }
 
   setProgress(loaded: number, total: number, label: string): void {
-    const pct = Math.round((loaded / Math.max(1, total)) * 100);
-    this.barFill.style.width = `${pct}%`;
+    this.barFill.style.width = `${Math.round((loaded / Math.max(1, total)) * 100)}%`;
     this.loaderText.textContent = `Loading ${label} (${loaded}/${total})`;
   }
 
@@ -92,6 +97,11 @@ export class PreviewBar {
       });
     });
     this.hudEl.querySelector('#btn-walk')?.addEventListener('click', () => this.cb.onWalkVisitor());
+    this.hudEl.querySelector('#btn-fx')?.addEventListener('click', () => this.cb.onTradeFx());
+    this.audioBtn.addEventListener('click', () => {
+      const muted = this.cb.onToggleAudio();
+      this.audioBtn.textContent = muted ? 'Sound: OFF' : 'Sound: ON';
+    });
     this.hudEl.querySelector('#btn-clean')?.addEventListener('click', () => this.cb.onToggleClean());
   }
 
