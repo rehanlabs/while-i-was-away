@@ -1,27 +1,23 @@
-# While I Was Away — Floor One
+# While I Was Away — Concourse 01
 
-An interactive 3D web prototype built with **Vite + TypeScript + Three.js + custom GLSL** exploring atmospheric worldbuilding, animated CC0 characters, and delegated behavioral proxy agents.
+A monumental brutalist-ethereal 3D Tower Concourse built with **Vite + TypeScript + Three.js + Hand-Written GLSL + OfflineAudioContext** — zero heavy external asset downloads, zero runtime API keys, engineered for smooth **60 FPS** desktop & mobile browsers.
 
-> **Live Preview (Desktop & Mobile):** https://rehanlabs.github.io/while-i-was-away/
+> **Live Playable Preview:** https://rehanlabs.github.io/while-i-was-away/
 
-## Current Stage: Step 3 — Living 3D Guild Plaza + Audio & Juice
-* Elevated **Third-Person (`Stall TPP`)** camera framing Keeper, Guild Stall, Visitor, and glowing Floor Gate
-* Zero-dependency **Web Audio API Sound Engine** (ambient Floor Gate drone, soft plaza air, stone footsteps, arrival chime, trade coin/trust/warn foley, mood transition sweeps, and mute toggle)
-* Pooled **3D Particle Burst FX** + subtle camera punch on trades, arrivals, and mood shifts
-* Stylized stone courtyard & guild trade stall built from **CC0 KayKit 3D `.glb` assets**
-* Embedded **GLSL Floor-Transition Gate** shader with dynamic mood color blending
-* Rigged animated characters (`Mage`, `Knight`, `Rogue_Hooded`) via `THREE.AnimationMixer` with walk-to-idle crossfades
-* Adaptive mobile-first performance (capped DPR, adaptive shadows, half-res bloom on touch devices)
-* **Interactive Preview Bar:** `Twilight` / `Midnight (Proxy)` / `Dawn`, `Orbit` / `Stall TPP` / `Gate`, `Trade FX`, `Walk Visitor`, `Sound: ON/OFF`, and `[H]` clean view toggle
+## Current Stage: Step A — Living Walkable 3D World
+* **`60m × 60m` Wet-Obsidian Plaza:** Procedural `512px` PBR diffuse, rain-sheen roughness & bump maps paired with a baked **PMREM twilight sky environment** for crisp metallic & wet-stone reflections
+* **Monumental Architecture:** **24 towering fluted basalt monoliths** rendered in 1 `InstancedMesh` draw call + a **32m Central Ascension Spire** with counter-rotating obsidian/brass rings, custom **GLSL plasma Rift Core**, and volumetric god-rays
+* **Living Inhabited Plaza:** **4 Exchange Pavilions** (`YOUR PAVILION`, `WEST EXCHANGE`, `EAST ARCHIVE`, `NORTH BROKER`) + **12 autonomous sleek `1.85m` articulated citizens** roaming between hubs
+* **Unified 3rd-Person Controller:** Camera-relative `WASD`/Arrows + `Shift` sprint + mouse-drag orbit + scroll zoom on desktop; **floating virtual thumbstick + drag orbit** on mobile
+* **Studio-Mastered Audio & VFX:** `DynamicsCompressor` master bus, pre-rendered 16-bar Dorian ambient soundtrack (`OfflineAudioContext`, 0% per-frame CPU) with auto-ducking, inharmonic bell foley, stride-synced wet-stone footsteps, haptics, expanding shockwave rings, tapered light streaks & Gaussian sparkles
 
 ## Local Development
 ```bash
 npm install
 npm run dev       # Local dev server
-npm run build     # Typecheck + production build (dist/)
+npm run build     # Strict TypeScript check + production bundle (dist/)
 npm run preview   # Preview production build
 ```
 
-## Asset Credits & License
-* Source Code: **MIT License** (see [LICENSE](LICENSE))
-* 3D Assets: **CC0 1.0 Universal (Public Domain)** by Kay Lousberg (**KayKit**) — see [public/assets/CREDITS_CC0.md](public/assets/CREDITS_CC0.md)
+## License
+MIT (see [LICENSE](LICENSE)) — 100% procedural geometry, PBR textures, GLSL shaders, and synthesized Web Audio.

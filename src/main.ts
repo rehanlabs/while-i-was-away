@@ -1,47 +1,37 @@
 import './style.css';
-import { SoundEngine, type TradeFxKind } from './audio/soundEngine';
-import { AssetBank } from './scene/assetLoader';
-import { PlazaWorld } from './scene/plazaWorld';
-import { PreviewBar } from './ui/previewBar';
+import { SoundEngine } from './audio/soundEngine';
+import { PlayerController } from './input/controller';
+import { ConcourseWorld } from './scene/concourseWorld';
+import { ConcourseHud } from './ui/concourseHud';
 
-const FX_CYCLE: readonly TradeFxKind[] = ['gold', 'trust', 'warn'];
-
-async function bootstrap(): Promise<void> {
+function bootstrap(): void {
   const canvas = document.getElementById('scene-canvas') as HTMLCanvasElement | null;
   const uiRoot = document.getElementById('ui-root');
   if (!canvas || !uiRoot) throw new Error('Missing #scene-canvas or #ui-root');
 
   const audio = new SoundEngine();
-  let world: PlazaWorld | null = null;
-  let fxIdx = 0;
-
-  const unlockAudio = () => audio.unlock();
-  window.addEventListener('pointerdown', unlockAudio, { once: false, passive: true });
-  window.addEventListener('keydown', unlockAudio, { once: false, passive: true });
+  const input = new PlayerController(canvas);
+  const world = new ConcourseWorld(canvas, input, {
+    onFootstep: () => audio.playFootstep(),
+  });
 
   const toggleClean = () => document.body.classList.toggle('clean-view');
 
-  const ui = new PreviewBar(uiRoot, {
+  const hud = new ConcourseHud(uiRoot, {
+    onEnter: () => {
+      audio.unlock();
+      audio.playVisitorGreet();
+      world.enterConcourse();
+    },
     onMood: (mood) => {
       audio.unlock();
       audio.setMood(mood);
-      world?.setMood(mood);
+      world.setMood(mood);
     },
-    onCamera: (preset) => {
+    onPulseFx: () => {
       audio.unlock();
-      audio.playUiClick();
-      world?.setCameraPreset(preset);
-    },
-    onWalkVisitor: () => {
-      audio.unlock();
-      audio.playUiClick();
-      world?.spawnVisitor();
-    },
-    onTradeFx: () => {
-      audio.unlock();
-      const kind = FX_CYCLE[fxIdx++ % FX_CYCLE.length];
-      audio.playTradeFx(kind);
-      world?.triggerTradeFx(kind);
+      audio.playTradeFx('gold');
+      world.triggerPulseFx();
     },
     onToggleAudio: () => {
       audio.unlock();
@@ -50,18 +40,10 @@ async function bootstrap(): Promise<void> {
       return next;
     },
     onToggleClean: toggleClean,
+    onStick: (x, y) => input.setStickVector(x, y),
   });
 
-  const bank = await AssetBank.loadAll((done, total, label) => ui.setProgress(done, total, label));
-  world = new PlazaWorld(canvas, bank, {
-    onFootstep: () => audio.playFootstep(),
-    onVisitorArrive: () => audio.playVisitorGreet(),
-  });
-  ui.hideLoader();
-
-  const perfTimer = window.setInterval(() => {
-    if (world) ui.updateStats(world.getStats());
-  }, 500);
+  const perfTimer = window.setInterval(() => hud.updateStats(world.getStats()), 450);
 
   const onKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'h' || e.key === 'H') toggleClean();
@@ -70,13 +52,10 @@ async function bootstrap(): Promise<void> {
   window.addEventListener('beforeunload', () => {
     window.clearInterval(perfTimer);
     window.removeEventListener('keydown', onKeyDown);
-    window.removeEventListener('pointerdown', unlockAudio);
-    window.removeEventListener('keydown', unlockAudio);
-    world?.dispose();
+    input.dispose();
+    world.dispose();
     audio.dispose();
   });
 }
 
-bootstrap().catch((err) => {
-  console.error('Floor One bootstrap failed:', err);
-});
+bootstrap();
